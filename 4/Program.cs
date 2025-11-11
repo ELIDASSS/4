@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _4
+{
+    public class Vector
+    {
+        private double[] components;
+
+        public Vector(params double[] components)
+        {
+            this.components = components;
+        }
+
+        public double this[int index]
+        {
+            get => components[index];
+            set => components[index] = value;
+        }
+
+        public static double operator *(Vector v1, Vector v2)
+        {
+            if (v1.components.Length != v2.components.Length)
+                throw new InvalidOperationException("Vectors must be of the same dimension.");
+
+            double result = 0;
+            for (int i = 0; i < v1.components.Length; i++)
+                result += v1.components[i] * v2.components[i];
+
+            return result;
+        }
+
+        public override string ToString()
+        {
+            return "[" + string.Join(", ", components) + "]";
+        }
+    }
+
+    internal class Program
+    {
+        public static void Main(string[] args)
+        {
+            var v1 = new Vector(1, 2, 3);
+            var v2 = new Vector(4, 5, 6);
+
+            Console.WriteLine($"Скалярное произведение векторов: {v1 * v2}");
+            v1[1] = 10;
+            Console.WriteLine($"Измененный вектор: {v1}");
+        }
+    }
+}
